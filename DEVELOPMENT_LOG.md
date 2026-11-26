@@ -4,6 +4,50 @@ This log tracks all architectural milestones, completed implementations, file mo
 
 ---
 
+## [2026-11-26] — Milestone 3: Reusable Form Controls & Step-Based Login Architecture
+
+### 1. Completed Implementation
+- **Authorized Dependencies Installed:** Installed `axios` (`^1.13.6`) and `react-hook-form` (`^7.71.2`) in `client/`.
+- **Centralized Form Control Tokens:** Created `client/src/common/FormControls/formControlTokens.js` defining pure Tailwind CSS 4 utility classes for states, heights (`h-11`), borders, focus rings, disabled/read-only states, and helper/error slots.
+- **Centralized SVG Icons:**
+  - `client/src/icons/common/FormControlIcons.jsx`: 12 shared form icons.
+  - `client/src/icons/LoginPage/LoginIcons.jsx`: 5 login-specific icons (`SpinnerIcon`, `ArrowRightIcon`, etc.).
+  - `client/src/icons/LoginPage/LoginIllustration.jsx`: Original 3D polyhedral metallic diamond artwork.
+- **Complete Reusable Form Controls Architecture (`client/src/common/FormControls/`):**
+  - `FormField.jsx`: Accessible wrapper with label association, required indicators, and stable error slot.
+  - `FormInput.jsx`: Native registration, supports nested keys, transform, leading/trailing icon slots.
+  - `FormPassword.jsx`: Reusable password field with accessible toggle button.
+  - `FormSelect.jsx`: Native `<select>` with custom chevron.
+  - `FormTextarea.jsx`: Native resizable `<textarea>`.
+  - `FormDatePicker.jsx`: Native HTML5 date picker (`YYYY-MM-DD`).
+  - `FormTimePicker.jsx`: Native HTML5 time picker (`HH:mm`).
+  - `FormPhoneInput.jsx`: Telephone input with country calling code prefix.
+  - `FormNumberStepper.jsx`: Numeric input with bounds-checked increment/decrement buttons.
+  - `FormCheckbox.jsx`: Native accessible checkbox.
+  - `FormRadioGroup.jsx`: Native radio group inside `<fieldset>`/`<legend>`.
+- **Premium Step-Based Login Architecture (`client/src/components/LoginPage/`):**
+  - `LoginPage.jsx`: Parent orchestrator wrapping `FormProvider`, responsive two-column grid.
+  - `LoginHeader.jsx`: Minimal header with diamond brand, home link, and theme toggle.
+  - `LoginBrandPanel.jsx`: Editorial brand panel with original `LoginIllustration`.
+  - `Step1Credentials.jsx`: React Hook Form login form calling `AuthContext.login()`, mapping HTTP 401/403/419/422/429/500 errors safely.
+  - `Step2LoginSuccess.jsx`: Displays authenticated state with verified badge and home navigation.
+- **Integration & Routing:**
+  - Updated `client/src/main.jsx` with `<AuthProvider>`.
+  - Updated `client/src/App.jsx` with `<Route path="/login" element={<LoginPage />} />`.
+
+### 2. Verification & Build Results
+- **Oxlint:** 0 errors across 38 files.
+- **Vite Production Build:** Successfully built in 102ms (`dist/index.html` 0.45 kB, CSS 59.09 kB, JS 432.41 kB).
+- **Strict Boundary Checks:**
+  - Backend/Laravel files modified: **Zero**.
+  - Index.css modifications: **Zero**.
+  - Additional CSS files: **Zero**.
+  - Inline style attributes: **Zero**.
+  - TypeScript introduced: **Zero**.
+  - Excluded auth features (OTP, Forgot Password, Register): **Zero**.
+
+---
+
 ## [2026-11-26] — Milestone 2: Landing Page Final Quality Audit & Compliance
 
 ### 1. Completed Corrections & Enhancements

@@ -8,7 +8,8 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
   const [authChecked, setAuthChecked] = useState(false);
 
-  const API_URL = import.meta.env.VITE_API_URL;
+  const rawApiUrl = import.meta.env.VITE_API_URL || "http://localhost:8000/api/v1";
+  const API_URL = rawApiUrl.endsWith("/") ? rawApiUrl.slice(0, -1) : rawApiUrl;
 
   const checkAuth = useCallback(async () => {
     if (authChecked && user) return user;
@@ -17,9 +18,12 @@ export function AuthProvider({ children }) {
       setLoading(true);
       const response = await axios.get(`${API_URL}/user/profile`, {
         withCredentials: true,
+        headers: {
+          Accept: "application/json",
+        },
       });
 
-      if (response.data.success && response.data.data) {
+      if (response.data?.success && response.data?.data) {
         setUser(response.data.data);
         setAuthChecked(true);
         return response.data.data;
@@ -28,8 +32,7 @@ export function AuthProvider({ children }) {
         setAuthChecked(true);
         return null;
       }
-    } catch (error) {
-      console.error("Auth check failed:", error);
+    } catch {
       setUser(null);
       setAuthChecked(true);
       return null;
@@ -47,17 +50,17 @@ export function AuthProvider({ children }) {
           credentials,
           {
             withCredentials: true,
+            headers: {
+              Accept: "application/json",
+            },
           },
         );
 
-        if (response.success && response.data) {
+        if (response?.success && response?.data) {
           setUser(response.data);
           setAuthChecked(true);
         }
         return response;
-      } catch (error) {
-        console.error("Login failed:", error);
-        throw error;
       } finally {
         setLoading(false);
       }
@@ -72,10 +75,13 @@ export function AuthProvider({ children }) {
         {},
         {
           withCredentials: true,
+          headers: {
+            Accept: "application/json",
+          },
         },
       );
-    } catch (error) {
-      console.error("Logout failed:", error);
+    } catch {
+      // Ignored for clean client logout
     } finally {
       setUser(null);
       setAuthChecked(false);

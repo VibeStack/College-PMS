@@ -123,8 +123,42 @@ Sessions and password resets reference `emp_id` as their foreign key.
 
 ---
 
-## 6. Authentication Architecture (Planned & In Progress)
+## 6. Authentication Architecture & Login Workflow
 
-- **Sanctum SPA Mode:** Uses CSRF cookies (`/sanctum/csrf-cookie`) followed by `/api/v1/login`.
+- **Sanctum SPA Mode:** Uses CSRF cookies (`/sanctum/csrf-cookie`) followed by `/api/v1/auth/login`.
 - **First-Party Security:** Relies on HTTP-only session cookies (`cpms_session`) to protect credentials from XSS attacks.
 - **Access Control:** No public self-registration. All accounts originate from institutional provisioning.
+- **Two-Step Presentation:**
+  - `Step1Credentials`: Native React Hook Form with `college_email_id` and `password`.
+  - `Step2LoginSuccess`: Displayed after authenticating with verified status badge and safe guidance.
+- **Provisional API Request:**
+  - Method: `POST /api/v1/auth/login`
+  - Body: `{ "college_email_id": "...", "password": "..." }`
+  - Headers: `Accept: "application/json"`, `withCredentials: true`.
+- **Provisional API Response:**
+  - `{ "success": true, "data": { "emp_id": 10000, "name": "...", "role": "teacher" } }`
+
+---
+
+## 7. Reusable FormControls Architecture (`client/src/common/FormControls/`)
+
+Centralized context-driven input controls utilizing `react-hook-form` and `formControlTokens.js`:
+- `formControlTokens.js`: Centralized styling tokens for inputs, textareas, heights, paddings, borders, states.
+- `FormField.jsx`: Presentation wrapper managing label, optional/required indicators, helper/error text, and WAI-ARIA `aria-describedby`.
+- `FormInput.jsx`: Native text, email, search, tel inputs with leading/trailing icon slots.
+- `FormPassword.jsx`: Dedicated password input with accessible show/hide toggle.
+- `FormSelect.jsx`: Native accessible select dropdown with custom chevron icon.
+- `FormTextarea.jsx`: Vertical-resizable native textarea.
+- `FormDatePicker.jsx`: Native HTML5 date picker preserving `YYYY-MM-DD`.
+- `FormTimePicker.jsx`: Native HTML5 time picker preserving `HH:mm`.
+- `FormPhoneInput.jsx`: Controlled telephone input with configurable country code pill (`+91`).
+- `FormNumberStepper.jsx`: Controlled numeric stepper with accessible increment/decrement buttons and bounds checking.
+- `FormCheckbox.jsx`: Native accessible boolean checkbox.
+- `FormRadioGroup.jsx`: Native radio options grouped in semantic `<fieldset>` and `<legend>`.
+
+---
+
+## 8. Centralized SVG Icons (`client/src/icons/`)
+- `icons/common/FormControlIcons.jsx`: EyeOpenIcon, EyeOffIcon, ChevronDownIcon, ChevronUpIcon, CalendarIcon, ClockIcon, PlusIcon, MinusIcon, ErrorIcon, MailIcon, LockIcon, PhoneIcon.
+- `icons/LoginPage/LoginIcons.jsx`: ArrowLeftIcon, ArrowRightIcon, ShieldCheckIcon, LoginSuccessIcon, SpinnerIcon.
+- `icons/LoginPage/LoginIllustration.jsx`: Original polyhedral 3D metallic diamond artwork.
