@@ -4,6 +4,49 @@ This log tracks all architectural milestones, completed implementations, file mo
 
 ---
 
+## [2026-11-26] — Milestone 5: Final Login Corrections & Brand Centralization
+
+### 1. Completed Targeted Corrections
+- **Centralized Official CPMS Logo:**
+  - Replaced inline duplicated SVG implementations in `LandingNavbar.jsx` (`size-11`) and `LandingFooter.jsx` (`size-10`) with the shared `CPMSLogo.jsx` component.
+  - Aligned metallic gradient tokens in `CPMSLogo.jsx` with the exact approved values:
+    - Dark mode: `bg-linear-to-br from-white via-[#C5C9CD] to-[#9EA2A7] text-[#0C0D0E]`
+    - Light mode: `bg-linear-to-br from-[#505456] to-[#0C0D0E] text-white`
+- **Corrected Authentication Success Condition:**
+  - Updated `Step1Credentials.jsx` submit logic to verify `response?.success && response?.data` matching the `AuthContext` contract.
+  - Ensured credentials are reset and `nextStep("2")` is triggered only on genuine success with data.
+- **Corrected Development-Preview & Production Rendering Guards:**
+  - In `LoginPage.jsx`:
+    ```jsx
+    const isDevPreview = import.meta.env.DEV && step === "2" && !user;
+    const showSuccess = step === "2" && (Boolean(user) || isDevPreview);
+    ```
+  - Preserved `INITIAL_STEP = "1"`, allowing the project owner to switch it to `"2"` in local development to preview `Step2LoginSuccess` without creating fake users or granting unauthorized access.
+  - In production, `isDevPreview` evaluates to false, ensuring step 2 renders only when a genuine authenticated user is present.
+- **Corrected Decorative Background Stacking:**
+  - Applied `relative isolate min-h-dvh flex flex-col overflow-hidden` to the root container of `LoginPage.jsx`.
+  - Positioned page-level background gradient (`absolute inset-0 -z-20`) and ambient platinum lighting (`absolute -right-40 -top-48 -z-10`) reliably behind interactive content.
+- **Cleaned Up Unused Assets:**
+  - Deleted unused `client/src/icons/LoginPage/LoginIllustration.jsx` after verifying zero consumers.
+  - Updated `PROJECT_CONTEXT.md` and `DEVELOPMENT_LOG.md`.
+
+### 2. Files Created, Modified & Removed
+- `client/src/icons/common/CPMSLogo.jsx` (Modified: aligned metallic gradients)
+- `client/src/components/LandingPage/LandingNavbar.jsx` (Modified: centralized `CPMSLogo`)
+- `client/src/components/LandingPage/LandingFooter.jsx` (Modified: centralized `CPMSLogo`)
+- `client/src/components/LoginPage/Step1Credentials.jsx` (Modified: updated success condition to `response?.success && response?.data`)
+- `client/src/components/LoginPage/LoginPage.jsx` (Modified: updated `isDevPreview`, `showSuccess`, and stacking context)
+- `client/src/icons/LoginPage/LoginIllustration.jsx` (Deleted: removed unused alternative artwork)
+- `PROJECT_CONTEXT.md` (Updated)
+- `DEVELOPMENT_LOG.md` (Updated)
+
+### 3. Verification & Build Results
+- **Oxlint:** 0 errors across 38 files.
+- **Vite Production Build:** Successfully built in 190ms (`dist/index.html` 0.45 kB, CSS 62.04 kB, JS 429.59 kB).
+- **Strict Boundaries:** Zero backend/database files modified; zero changes to `src/index.css`; zero additional CSS files or packages; zero TypeScript; zero fake authentication.
+
+---
+
 ## [2026-11-26] — Milestone 4: Login UI Refinement & Brand Standardization
 
 ### 1. Root Cause Analysis & Corrections

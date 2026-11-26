@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
+import CPMSLogo from "../../icons/common/CPMSLogo";
 
 const navigationLinks = [
   { label: "Overview", href: "#overview" },
@@ -36,27 +37,7 @@ export default function LandingNavbar() {
           onClick={closeMenu}
           className="flex shrink-0 items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
         >
-          <div
-            className={`flex size-11 items-center justify-center rounded-xl shadow-sm ${
-              darkMode
-                ? "bg-linear-to-br from-white via-[#C5C9CD] to-[#9EA2A7] text-[#0C0D0E]"
-                : "bg-linear-to-br from-[#505456] to-[#0C0D0E] text-white"
-            }`}
-          >
-            <svg
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="size-6"
-              aria-hidden="true"
-            >
-              <path d="M6 3h12l4 6-10 12L2 9l4-6Z" />
-              <path d="M2 9h20M6 3l6 18L18 3" />
-            </svg>
-          </div>
+          <CPMSLogo className="size-11" iconClassName="size-6" />
 
           <div>
             <span className="block text-xl font-semibold leading-tight tracking-tight">

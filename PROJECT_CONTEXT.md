@@ -159,8 +159,7 @@ Centralized context-driven input controls utilizing `react-hook-form` and `formC
 ---
 
 ## 8. Centralized SVG Icons & Brand Standardization (`client/src/icons/`)
-- `icons/common/CPMSLogo.jsx`: Official finalized CPMS brand identity (rounded-square container with metallic gradient and white diamond geometry). Configurable via `className` and `iconClassName`.
+- `icons/common/CPMSLogo.jsx`: Official finalized CPMS brand identity (rounded-square container with metallic gradient and white diamond geometry). Configurable via `className` and `iconClassName`. Centralized and reused across `LandingNavbar`, `LandingFooter`, `LoginHeader`, and `LoginBrandPanel`.
 - `icons/common/FormControlIcons.jsx`: EyeOpenIcon, EyeOffIcon, ChevronDownIcon, ChevronUpIcon, CalendarIcon, ClockIcon, PlusIcon, MinusIcon, ErrorIcon, MailIcon, LockIcon, PhoneIcon.
 - `icons/LoginPage/LoginIcons.jsx`: ArrowLeftIcon, ArrowRightIcon, ShieldCheckIcon, LoginSuccessIcon, SpinnerIcon. Default icon dimensions strictly constrained to 16–20px to prevent layout distortion.
-- `icons/LoginPage/LoginIllustration.jsx`: Legacy geometric background helper.
-- **Login Step Architecture:** Explicit step state (`"1"` = `Step1Credentials`, `"2"` = `Step2LoginSuccess`) with `INITIAL_STEP = "1"` enabling immediate local visual inspection in development mode without compromising security.
+- **Login Step Architecture:** Explicit step state (`"1"` = `Step1Credentials`, `"2"` = `Step2LoginSuccess`) with `INITIAL_STEP = "1"` enabling immediate local visual inspection in development mode (`isDevPreview`) while requiring genuine `AuthContext` authentication (`response?.success && response?.data`) in production. Root container uses `relative isolate overflow-hidden` for reliable background stacking.

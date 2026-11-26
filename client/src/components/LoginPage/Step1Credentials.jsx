@@ -30,9 +30,12 @@ export default function Step1Credentials({ nextStep }) {
         password: data.password,
       });
 
-      if (response?.success) {
-        // Clear sensitive password on genuine success
-        reset({ college_email_id: data.college_email_id.trim(), password: "" });
+      if (response?.success && response?.data) {
+        reset({
+          college_email_id: data.college_email_id.trim(),
+          password: "",
+        });
+
         if (nextStep) nextStep("2");
         return;
       }

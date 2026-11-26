@@ -11,8 +11,8 @@ export default function CPMSLogo({ className = "size-11", iconClassName = "size-
     <div
       className={`flex shrink-0 items-center justify-center rounded-xl shadow-sm transition-colors duration-200 ${
         darkMode
-          ? "bg-linear-to-br from-white via-[#D5D7D8] to-[#9EA2A7] text-[#0C0D0E]"
-          : "bg-linear-to-br from-[#414448] via-[#202122] to-[#0C0D0E] text-white"
+          ? "bg-linear-to-br from-white via-[#C5C9CD] to-[#9EA2A7] text-[#0C0D0E]"
+          : "bg-linear-to-br from-[#505456] to-[#0C0D0E] text-white"
       } ${className}`}
       {...props}
     >
