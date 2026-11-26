@@ -35,10 +35,9 @@ export default function WorkflowSection() {
     <section
       id="workflow"
       aria-label="Platform Workflow"
-      className="scroll-mt-24 border-t py-16 sm:py-24"
-      style={{
-        borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-      }}
+      className={`scroll-mt-24 border-t py-16 sm:py-24 ${
+        darkMode ? "border-white/10" : "border-black/10"
+      }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="mx-auto max-w-3xl text-center">

@@ -7,10 +7,9 @@ export default function ProductShowcase() {
     <section
       id="product-showcase"
       aria-label="Product Showcase"
-      className="scroll-mt-24 border-t py-16 sm:py-24"
-      style={{
-        borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-      }}
+      className={`scroll-mt-24 border-t py-16 sm:py-24 ${
+        darkMode ? "border-white/10" : "border-black/10"
+      }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
@@ -22,10 +21,10 @@ export default function ProductShowcase() {
                 : "border-[#DDDFDF] bg-white shadow-xl shadow-black/5"
             }`}
           >
-            <div className="flex items-center justify-between border-b pb-4"
-              style={{
-                borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-              }}
+            <div
+              className={`flex items-center justify-between border-b pb-4 ${
+                darkMode ? "border-white/10" : "border-black/10"
+              }`}
             >
               <div className="flex items-center gap-2.5">
                 <span
@@ -63,12 +62,11 @@ export default function ProductShowcase() {
                   }`}
                 >
                   <div
-                    className={`h-full rounded-full ${
+                    className={`h-full w-[94%] rounded-full ${
                       darkMode
                         ? "bg-linear-to-r from-[#9EA2A7] to-white"
                         : "bg-linear-to-r from-[#505456] to-[#0C0D0E]"
                     }`}
-                    style={{ width: "94%" }}
                   />
                 </div>
               </div>
@@ -88,12 +86,11 @@ export default function ProductShowcase() {
                   }`}
                 >
                   <div
-                    className={`h-full rounded-full ${
+                    className={`h-full w-[88%] rounded-full ${
                       darkMode
                         ? "bg-linear-to-r from-[#9EA2A7] to-white"
                         : "bg-linear-to-r from-[#505456] to-[#0C0D0E]"
                     }`}
-                    style={{ width: "88%" }}
                   />
                 </div>
               </div>
@@ -113,12 +110,11 @@ export default function ProductShowcase() {
                   }`}
                 >
                   <div
-                    className={`h-full rounded-full ${
+                    className={`h-full w-[76%] rounded-full ${
                       darkMode
                         ? "bg-linear-to-r from-[#9EA2A7] to-white"
                         : "bg-linear-to-r from-[#505456] to-[#0C0D0E]"
                     }`}
-                    style={{ width: "76%" }}
                   />
                 </div>
               </div>

@@ -35,10 +35,9 @@ export default function FAQSection() {
     <section
       id="faq"
       aria-label="Frequently Asked Questions"
-      className="scroll-mt-24 border-t py-16 sm:py-24"
-      style={{
-        borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-      }}
+      className={`scroll-mt-24 border-t py-16 sm:py-24 ${
+        darkMode ? "border-white/10" : "border-black/10"
+      }`}
     >
       <div className="mx-auto w-full max-w-4xl">
         <div className="text-center">

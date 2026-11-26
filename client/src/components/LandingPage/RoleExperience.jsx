@@ -92,10 +92,9 @@ export default function RoleExperience() {
     <section
       id="roles"
       aria-label="User Roles and Responsibilities"
-      className="scroll-mt-24 border-t py-16 sm:py-24"
-      style={{
-        borderColor: darkMode ? "rgba(255,255,255,0.08)" : "rgba(0,0,0,0.08)",
-      }}
+      className={`scroll-mt-24 border-t py-16 sm:py-24 ${
+        darkMode ? "border-white/10" : "border-black/10"
+      }`}
     >
       <div className="mx-auto w-full max-w-7xl">
         <div className="max-w-3xl">
@@ -132,15 +131,39 @@ export default function RoleExperience() {
           </p>
         </div>
 
-        {/* Role Tabs */}
-        <div className="mt-12 flex flex-wrap gap-3">
+        {/* Role Tabs with Accessible ARIA */}
+        <div
+          role="tablist"
+          aria-label="Institutional Roles"
+          className="mt-12 flex flex-wrap gap-3"
+        >
           {rolesData.map(({ id, label, icon }) => {
             const isActive = activeTab === id;
             return (
               <button
                 key={id}
+                role="tab"
+                id={`role-tab-${id}`}
+                aria-selected={isActive}
+                aria-controls={`role-panel-${id}`}
+                tabIndex={isActive ? 0 : -1}
                 type="button"
                 onClick={() => setActiveTab(id)}
+                onKeyDown={(e) => {
+                  const tabs = rolesData.map((r) => r.id);
+                  const currentIndex = tabs.indexOf(activeTab);
+                  if (e.key === "ArrowRight") {
+                    e.preventDefault();
+                    const nextId = tabs[(currentIndex + 1) % tabs.length];
+                    setActiveTab(nextId);
+                    document.getElementById(`role-tab-${nextId}`)?.focus();
+                  } else if (e.key === "ArrowLeft") {
+                    e.preventDefault();
+                    const prevId = tabs[(currentIndex - 1 + tabs.length) % tabs.length];
+                    setActiveTab(prevId);
+                    document.getElementById(`role-tab-${prevId}`)?.focus();
+                  }
+                }}
                 className={`inline-flex items-center gap-2.5 rounded-xl border px-5 py-3 text-sm font-semibold transition-all duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 ${
                   isActive
                     ? darkMode
@@ -158,9 +181,13 @@ export default function RoleExperience() {
           })}
         </div>
 
-        {/* Active Role Content Card */}
+        {/* Active Role Content Panel */}
         <div
-          className={`mt-8 rounded-2xl border p-8 transition-all duration-300 sm:p-10 ${
+          role="tabpanel"
+          id={`role-panel-${activeTab}`}
+          aria-labelledby={`role-tab-${activeTab}`}
+          tabIndex={0}
+          className={`mt-8 rounded-2xl border p-8 transition-all duration-300 sm:p-10 focus-visible:outline-none ${
             darkMode
               ? "border-[#34373B] bg-[#18191B]/90"
               : "border-[#DDDFDF] bg-white shadow-md"
