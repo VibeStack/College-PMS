@@ -1,37 +1,18 @@
 import { Link } from "react-router-dom";
 import { useTheme } from "../../context/ThemeContext";
+import CPMSLogo from "../../icons/common/CPMSLogo";
 
 export default function LoginHeader() {
   const { darkMode, toggleTheme } = useTheme();
 
   return (
-    <header className="flex w-full items-center justify-between pb-6 sm:pb-8">
+    <header className="flex w-full items-center justify-between pb-4 sm:pb-6">
       {/* Brand Mini */}
       <Link
         to="/"
         className="flex items-center gap-3 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4"
       >
-        <div
-          className={`flex size-10 items-center justify-center rounded-xl shadow-xs ${
-            darkMode
-              ? "bg-linear-to-br from-white via-[#C5C9CD] to-[#9EA2A7] text-[#0C0D0E]"
-              : "bg-linear-to-br from-[#505456] to-[#0C0D0E] text-white"
-          }`}
-        >
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="size-5"
-            aria-hidden="true"
-          >
-            <path d="M6 3h12l4 6-10 12L2 9l4-6Z" />
-            <path d="M2 9h20M6 3l6 18L18 3" />
-          </svg>
-        </div>
+        <CPMSLogo className="size-10" iconClassName="size-5" />
 
         <div>
           <span className="block text-lg font-semibold leading-tight tracking-tight">

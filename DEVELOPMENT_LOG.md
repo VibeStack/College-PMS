@@ -4,6 +4,35 @@ This log tracks all architectural milestones, completed implementations, file mo
 
 ---
 
+## [2026-11-26] — Milestone 4: Login UI Refinement & Brand Standardization
+
+### 1. Root Cause Analysis & Corrections
+- **Root Cause of Oversized Shield Icon:** In `LoginBrandPanel.jsx`, the row `<div className="flex items-center gap-2">` was nested inside a flex container where the SVG inherited expanding dimensions or lack of fixed sizing constraints. Corrected by setting explicit `className="size-4.5 shrink-0"` on `ShieldCheckIcon` with `viewBox="0 0 24 24"`.
+- **Root Cause of Layout Imbalance:** `LoginBrandPanel.jsx` previously used `size-[300px]` fixed illustration heights combined with heavy vertical padding, pushing the left panel down while the credentials card on the right floated at the center. Standardized to a balanced 52%/48% grid with `my-auto` centering and maximum card width of `460px`.
+- **Standardized Finalized Brand Identity:** Extracted the official CPMS logo from `LandingNavbar.jsx` into `client/src/icons/common/CPMSLogo.jsx` preserving the exact rounded-square metallic gradient, diamond line geometry, and stroke proportions. Reused in `LoginHeader.jsx` (`size-10`) and as the primary artwork inside `LoginBrandPanel.jsx` (`size-24` inside concentric radar grid rings).
+- **Explicit Step-Based Architecture:**
+  - Implemented explicit step state (`step === "1"` vs `step === "2"`) in `LoginPage.jsx`.
+  - Added development-only `INITIAL_STEP = "1"` switch (change to `"2"` in local dev to immediately preview `Step2LoginSuccess` without altering `AuthContext` user state).
+  - Wired `nextStep("2")` to `Step1Credentials.jsx` after genuine `login()` success.
+  - Aligned dimensions, padding, and borders of `Step2LoginSuccess.jsx` to match `Step1Credentials.jsx`.
+
+### 2. Files Created & Modified
+- `client/src/icons/common/CPMSLogo.jsx` (Created)
+- `client/src/components/LoginPage/LoginBrandPanel.jsx` (Refactored to use `CPMSLogo` and concentric geometry)
+- `client/src/components/LoginPage/LoginHeader.jsx` (Refactored to use `CPMSLogo`)
+- `client/src/components/LoginPage/LoginPage.jsx` (Added explicit `step` and `INITIAL_STEP`)
+- `client/src/components/LoginPage/Step1Credentials.jsx` (Integrated `nextStep` prop)
+- `client/src/components/LoginPage/Step2LoginSuccess.jsx` (Standardized dimensions and workspace status row)
+- `PROJECT_CONTEXT.md` (Updated)
+- `DEVELOPMENT_LOG.md` (Updated)
+
+### 3. Verification & Build Results
+- **Oxlint:** 0 errors across 39 files.
+- **Vite Production Build:** Successfully compiled in 186ms (`dist/index.html` 0.45 kB, CSS 62.19 kB, JS 430.47 kB).
+- **Security Check:** `INITIAL_STEP` is guarded by `import.meta.env.DEV`; production defaults strictly to step `"1"` and requires genuine `AuthContext` authenticated state.
+
+---
+
 ## [2026-11-26] — Milestone 3: Reusable Form Controls & Step-Based Login Architecture
 
 ### 1. Completed Implementation

@@ -9,7 +9,7 @@ import {
   ArrowRightIcon,
 } from "../../icons/LoginPage/LoginIcons";
 
-export default function Step1Credentials() {
+export default function Step1Credentials({ nextStep }) {
   const { darkMode } = useTheme();
   const { login } = useAuth();
 
@@ -25,12 +25,22 @@ export default function Step1Credentials() {
     clearErrors("root.server");
 
     try {
-      await login({
+      const response = await login({
         college_email_id: data.college_email_id.trim(),
         password: data.password,
       });
-      // Clear sensitive password on genuine success
-      reset({ college_email_id: data.college_email_id.trim(), password: "" });
+
+      if (response?.success) {
+        // Clear sensitive password on genuine success
+        reset({ college_email_id: data.college_email_id.trim(), password: "" });
+        if (nextStep) nextStep("2");
+        return;
+      }
+
+      setError("root.server", {
+        type: "server",
+        message: "Unable to sign in. Please verify your credentials.",
+      });
     } catch (err) {
       const status = err.response?.status;
       const errorData = err.response?.data;
@@ -51,7 +61,6 @@ export default function Step1Credentials() {
           message: "Session expired or CSRF token mismatch. Please try again.",
         });
       } else if (status === 422 && errorData?.errors) {
-        // Map field-level Laravel validation errors
         Object.entries(errorData.errors).forEach(([field, messages]) => {
           setError(field, {
             type: "server",
@@ -79,7 +88,7 @@ export default function Step1Credentials() {
 
   return (
     <div
-      className={`rounded-3xl border p-8 sm:p-10 ${
+      className={`w-full max-w-[460px] rounded-3xl border p-7 sm:p-8 lg:p-9 ${
         darkMode
           ? "border-[#34373B] bg-[#18191B]"
           : "border-[#DDDFDF] bg-white shadow-xl shadow-black/5"
@@ -174,7 +183,7 @@ export default function Step1Credentials() {
       </form>
 
       {/* Administrator Guidance */}
-      <div className="mt-8 text-center text-xs">
+      <div className="mt-7 text-center text-xs">
         <p className={darkMode ? "text-[#9EA2A7]" : "text-[#626566]"}>
           Need access? Contact your college administrator.
         </p>
